@@ -15,8 +15,13 @@ def wilson(successes,n):
     z=1.959963985;p=successes/n;den=1+z*z/n;c=(p+z*z/(2*n))/den
     h=z/den*math.sqrt(p*(1-p)/n+z*z/(4*n*n));return [max(0,c-h),min(1,c+h)]
 
-def load_policy(run):
-    cfg=json.loads((run/'config.json').read_text());m,a,f,stats=load(cfg['data'])
+def load_policy(run, data=None):
+    cfg=json.loads((run/'config.json').read_text())
+    folder=Path(data) if data is not None else Path(cfg['data'])
+    m,a,f,stats=load(folder)
+    assert m['dataset_hash']==cfg['dataset_hash'], 'dataset differs from training'
+    for name, expected in m['file_hashes'].items():
+        assert sha256(folder/name)==expected, 'dataset file changed: '+name
     z=torch.load(run/'last.pt',weights_only=False)
     assert z['config']==cfg
     p=Policy(len(m['vocab']),stats,cfg['method']);p.load_state_dict(z['policy']);p.eval()
@@ -32,15 +37,18 @@ def draw_noise(task,episode,step):
 def evaluate(args):
     torch.set_num_threads(args.threads);torch.set_num_interop_threads(1)
     TASKS=get_tasks()
-    run=Path(args.run);cfg,m,arr,frames,stats,p,v=load_policy(run)
+    run=Path(args.run);cfg,m,arr,frames,stats,p,v=load_policy(run,getattr(args,'data',None))
     sampler=dict(steps=args.fm_steps,dt=args.dt,eps=args.eps,max_nfe=args.max_nfe,map_iterations=args.map_iterations)
     label=(f'fm-k{args.fm_steps}' if p.method=='fm' else f'map-k{args.map_iterations}' if p.method=='btm-map' else f'flow-cap{args.max_nfe}-eps{args.eps}')
-    out=run/f'eval-{args.split}-{label}';out.mkdir(parents=True,exist_ok=True)
+    out=Path(args.out) if getattr(args,'out',None) else run/f'eval-{args.split}-{label}'
+    out.mkdir(parents=True,exist_ok=True)
     identity=dict(checkpoint_sha256=sha256(run/'last.pt'),dataset_hash=cfg['dataset_hash'],split=args.split,
         episodes=args.episodes,sampler=sampler,threads=args.threads,device='cpu',torch=torch.__version__)
     if (out/'identity.json').exists():assert json.loads((out/'identity.json').read_text())==identity
     atomic_json(out/'identity.json',identity)
     if (out/'summary.json').exists():print('Verified evaluation already exists',out,flush=True);return
+    # Restart an incomplete evaluation without appending duplicate episodes.
+    (out/'episodes.jsonl').write_text('')
     tokenizer=Tokenizer([t for task in TASKS for t in task['templates']]+_DIRECTIONS+['moving'])
     assert tokenizer.itos==m['vocab']
     mean=torch.from_numpy(stats['act_mean']);std=torch.from_numpy(stats['act_std'])
@@ -102,7 +110,7 @@ def evaluate(args):
     atomic_json(out/'summary.json',summary);print('EVAL COMPLETED',out,flush=True)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);ap.add_argument('--split',choices=['val','test'],required=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--data',help='Relocated dataset; hashes must match checkpoint');ap.add_argument('--out',help='Separate evaluation output directory');ap.add_argument('--run',required=True);ap.add_argument('--split',choices=['val','test'],required=True)
     ap.add_argument('--episodes',type=int,default=30);ap.add_argument('--fm-steps',type=int,default=6)
     ap.add_argument('--max-nfe',type=int,default=600);ap.add_argument('--eps',type=float,default=.02)
     ap.add_argument('--dt',type=float,default=.02);ap.add_argument('--map-iterations',type=int,default=1)

@@ -18,15 +18,15 @@ from data import atomic_json
 from evaluate import load_policy,draw_noise
 from methods import sample
 
-ROOT=Path(os.environ.get('BTM_EXPERIMENT_ROOT', '/experiment'));RUNS=ROOT/'runs';OUT=ROOT/'results';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(os.environ.get('BTM_EXPERIMENT_ROOT', '/experiment'));RUNS=ROOT/'runs';OUT=ROOT/'results';
 SPECS=[('fm-p2',{'fm_steps':1}),('fm-p2',{'fm_steps':6}),
        ('btm-flow-p2',{'max_nfe':600}),('fm-linear',{'fm_steps':1}),
        ('fm-linear',{'fm_steps':6}),('btm-map-p2',{'map_iterations':1})]
 
-def warmed_benchmark(run,opts):
-    cfg,m,a,frames,stats,p,v=load_policy(run)
+def warmed_benchmark(run,opts,data=None):
+    cfg,m,a,frames,stats,p,v=load_policy(run,data)
     ids=np.concatenate([np.flatnonzero((~a['train'])&(a['task_id']==i))[:64] for i in [0,1]])
-    settings=dict(steps=opts.get('fm_steps',6),dt=.02,eps=.02,max_nfe=opts.get('max_nfe',600),map_iterations=opts.get('map_iterations',1))
+    settings=dict(steps=opts.get('fm_steps',6),dt=opts.get('dt',.02),eps=opts.get('eps',.02),max_nfe=opts.get('max_nfe',600),map_iterations=opts.get('map_iterations',1))
     head_times=[];policy_times=[];nfe=[]
     with torch.no_grad():
         for k in range(250):
@@ -42,9 +42,10 @@ def warmed_benchmark(run,opts):
             if k>=50:head_times.append(h);policy_times.append(total);nfe.append(int(d['nfe'][0]))
     def summary(x):return dict(mean=float(np.mean(x)),p50=float(np.median(x)),p95=float(np.quantile(x,.95)))
     return dict(device='cpu',batch_size=1,threads=4,warmup=50,repeats=200,
-                head_ms=summary(head_times),policy_ms=summary(policy_times),nfe=summary(nfe))
+                head_ms=summary(head_times),policy_ms=summary(policy_times),nfe=summary(nfe),sampler=settings)
 
 def main():
+    OUT.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4);torch.set_num_interop_threads(1)
     rows=[];benches={};finished=set()
     for mandatory in ['fm-p2','btm-flow-p2']:

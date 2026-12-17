@@ -1,0 +1,20 @@
+{
+  "description": "Slide 3: one training seed, 30 shared test starts per task; CPU, D=8",
+  "data": {"episodes": 60, "train_episodes": 48},
+  "training": {"steps": 4000, "batch_size": 128, "threads": 4},
+  "evaluation": {"episodes": 30, "split": "test", "threads": 4, "dt": 0.02, "eps": 0.02, "max_nfe": 600},
+  "models": {
+    "fm-p2": {"method": "fm", "power": 2},
+    "btm-flow-p2": {"method": "btm-flow", "power": 2},
+    "fm-linear": {"method": "fm", "power": 1},
+    "btm-map-p2": {"method": "btm-map", "power": 2}
+  },
+  "variants": {
+    "fm-p2-k1": {"model": "fm-p2", "label": "fm-k1", "title": "FM-P2, 1 step", "fm_steps": 1},
+    "fm-p2-k6": {"model": "fm-p2", "label": "fm-k6", "title": "FM-P2, 6 steps", "fm_steps": 6},
+    "btm-flow": {"model": "btm-flow-p2", "label": "flow-cap600-eps0.02", "title": "BTM Autonomous Flow"},
+    "fm-linear-k1": {"model": "fm-linear", "label": "fm-k1", "title": "FM-linear, 1 step", "fm_steps": 1},
+    "fm-linear-k6": {"model": "fm-linear", "label": "fm-k6", "title": "FM-linear, 6 steps", "fm_steps": 6},
+    "btm-map": {"model": "btm-map-p2", "label": "map-k1", "title": "BTM Flow Map", "map_iterations": 1}
+  }
+}

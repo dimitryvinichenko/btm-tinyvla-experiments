@@ -8,3 +8,4 @@ artifacts/
 *.npz
 *.npy
 *.tar.gz
+!assets/reference-results.tar.gz
