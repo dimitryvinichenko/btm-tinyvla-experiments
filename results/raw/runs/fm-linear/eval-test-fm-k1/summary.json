@@ -1,0 +1,65 @@
+{
+  "identity": {
+    "checkpoint_sha256": "18d1f674b2a71bdab413720a8976a620a327ab2eb63f9487307fe1fb03f5162e",
+    "dataset_hash": "a003735ef7cdfd2bae2b61a9712c5357ce08219a58afc889b69135ef92510884",
+    "split": "test",
+    "episodes": 30,
+    "sampler": {
+      "steps": 1,
+      "dt": 0.02,
+      "eps": 0.02,
+      "max_nfe": 600,
+      "map_iterations": 1
+    },
+    "threads": 4,
+    "device": "cpu",
+    "torch": "2.13.0+cu129"
+  },
+  "validation_single_draw_normalized_mse": 0.8113572597503662,
+  "evaluation_seconds": 212.20017166435719,
+  "tasks": {
+    "pusht": {
+      "episodes": 30,
+      "successes": 2,
+      "success_rate": 0.06666666666666667,
+      "success_ci": [
+        0.018477023786309332,
+        0.213234583672062
+      ],
+      "return_": -116.69207429850988,
+      "steps": 288.46666666666664,
+      "final_position_error": 0.20069982976565004,
+      "clip_coordinate_fraction": 0.0005222222222222223,
+      "clip_action_fraction": 0.0010444444444444446,
+      "nfe_mean": 1.0,
+      "capped_fraction": 0.0,
+      "stopped_fraction": 0.0,
+      "aux_norm_mean": 0.14182096495177537,
+      "policy_latency_ms_mean": 4.024427200407175,
+      "head_latency_ms_mean": 0.5860157967403107,
+      "render_latency_ms_mean": 4.846247396492989,
+      "final_orientation_error": 1.2834011696431495
+    },
+    "aloha": {
+      "episodes": 30,
+      "successes": 5,
+      "success_rate": 0.16666666666666666,
+      "success_ci": [
+        0.07336542370467614,
+        0.3356435051094557
+      ],
+      "return_": -260.0711649147242,
+      "steps": 340.56666666666666,
+      "final_position_error": 0.45262889543190926,
+      "clip_coordinate_fraction": 0.16980895400773816,
+      "clip_action_fraction": 0.6492482248753323,
+      "nfe_mean": 1.0,
+      "capped_fraction": 0.0,
+      "stopped_fraction": 0.0,
+      "aux_norm_mean": 0.16971225844303564,
+      "policy_latency_ms_mean": 4.334854728180278,
+      "head_latency_ms_mean": 0.6240246464713155,
+      "render_latency_ms_mean": 7.611750567995424
+    }
+  }
+}

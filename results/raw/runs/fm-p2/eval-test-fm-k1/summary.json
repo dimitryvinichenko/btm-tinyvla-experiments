@@ -1,0 +1,65 @@
+{
+  "identity": {
+    "checkpoint_sha256": "4dee1d5e93bce82332a0b6f455df2293cdeba997883ba4c8c67fe2564aa38fc4",
+    "dataset_hash": "a003735ef7cdfd2bae2b61a9712c5357ce08219a58afc889b69135ef92510884",
+    "split": "test",
+    "episodes": 30,
+    "sampler": {
+      "steps": 1,
+      "dt": 0.02,
+      "eps": 0.02,
+      "max_nfe": 600,
+      "map_iterations": 1
+    },
+    "threads": 4,
+    "device": "cpu",
+    "torch": "2.13.0+cu129"
+  },
+  "validation_single_draw_normalized_mse": 2.508399248123169,
+  "evaluation_seconds": 209.46072975359857,
+  "tasks": {
+    "pusht": {
+      "episodes": 30,
+      "successes": 7,
+      "success_rate": 0.23333333333333334,
+      "success_ci": [
+        0.11792388142587482,
+        0.4092832616254306
+      ],
+      "return_": -71.54166971146998,
+      "steps": 242.73333333333332,
+      "final_position_error": 0.11066390844367077,
+      "clip_coordinate_fraction": 0.08001540399210376,
+      "clip_action_fraction": 0.15161428749014344,
+      "nfe_mean": 1.0,
+      "capped_fraction": 0.0,
+      "stopped_fraction": 0.0,
+      "aux_norm_mean": 1.161904116404416,
+      "policy_latency_ms_mean": 3.84275277803731,
+      "head_latency_ms_mean": 0.5516584330813267,
+      "render_latency_ms_mean": 4.471460845035656,
+      "final_orientation_error": 0.6414344356525418
+    },
+    "aloha": {
+      "episodes": 30,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci": [
+        6.938893903907228e-18,
+        0.11351339322119766
+      ],
+      "return_": -294.1514532095859,
+      "steps": 400.0,
+      "final_position_error": 0.5026096023559148,
+      "clip_coordinate_fraction": 0.37079166666666663,
+      "clip_action_fraction": 0.9670833333333334,
+      "nfe_mean": 1.0,
+      "capped_fraction": 0.0,
+      "stopped_fraction": 0.0,
+      "aux_norm_mean": 1.2448726013200357,
+      "policy_latency_ms_mean": 4.189791251439601,
+      "head_latency_ms_mean": 0.6044632624834776,
+      "render_latency_ms_mean": 7.111950710726281
+    }
+  }
+}

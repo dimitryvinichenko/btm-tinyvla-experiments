@@ -1,0 +1,25 @@
+{
+  "data": "/experiment/data/fast",
+  "out": "/experiment/runs/fm-p2",
+  "method": "fm",
+  "power": 2.0,
+  "lam": 1,
+  "steps": 4000,
+  "batch_size": 128,
+  "threads": 4,
+  "dataset_hash": "a003735ef7cdfd2bae2b61a9712c5357ce08219a58afc889b69135ef92510884",
+  "initial_backbone_hash": "e7006fee2554790502550bdb971a7f13bcbf71159a88fa1cadc20f29e0a526cd",
+  "source_hashes": {
+    "methods.py": "e537d3c056e78c259d09a87250d1537bfffcf14cd68a4de332da3646eea9ab9e",
+    "evaluate.py": "070a45676424c2a10f494adac75774a36ed0033cfa345472a44da61b605153ac",
+    "test_methods.py": "f8fd640a62a5c3e0fba37aad603d2406585ef432eaba9b0f258ce096062117ac",
+    "seminar_core.py": "e220c7eeed0161362fd11bca9fea23fa66a822b15cef22e46bff0a5fc5b4a8d6",
+    "train.py": "2ee8ed1494263a93d358424c6c6e6d814b68f57821c79f1808582caa996eb540",
+    "data.py": "262231904af45935c022faf8d179efa336169e568d84e0e354ed3931fb111ed7"
+  },
+  "torch": "2.13.0+cu129",
+  "numpy": "2.2.6",
+  "device": "cpu",
+  "D": 8,
+  "seed": 0
+}

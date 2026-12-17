@@ -1,0 +1,16 @@
+{
+  "checkpoint_sha256": "15741a92b07aa900108b170268518d694c33306b03785ffa8a167098082d51df",
+  "dataset_hash": "a003735ef7cdfd2bae2b61a9712c5357ce08219a58afc889b69135ef92510884",
+  "split": "test",
+  "episodes": 30,
+  "sampler": {
+    "steps": 6,
+    "dt": 0.02,
+    "eps": 0.02,
+    "max_nfe": 600,
+    "map_iterations": 1
+  },
+  "threads": 4,
+  "device": "cpu",
+  "torch": "2.13.0+cu129"
+}
